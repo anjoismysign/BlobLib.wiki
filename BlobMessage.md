@@ -1,8 +1,10 @@
 # BlobMessage
 
+Messages will automatically translate color codes by the ampersand '&' symbol.
+i.e "&5EPIC! Notch joined the server"
+
 ❌ = Required
 ✅ = Optional
-
 #
 * ACTIONBAR
     1. Message _(The message to display in the action bar)_ [❌]
