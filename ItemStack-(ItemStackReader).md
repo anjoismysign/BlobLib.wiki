@@ -18,6 +18,11 @@ BlobLib allows constructing items directly from YAML files. This is useful in ca
 * [1.18](https://helpch.at/docs/1.18/org/bukkit/attribute/Attribute.html)
 * [1.19](https://helpch.at/docs/1.19/org/bukkit/attribute/Attribute.html)
 * [1.20](https://helpch.at/docs/1.20/org/bukkit/attribute/Attribute.html)
+### Attribute Operation (AttributeModifier.Operation)
+* [1.17](https://helpch.at/docs/1.17/org/bukkit/attribute/AttributeModifier.Operation.html)
+* [1.18](https://helpch.at/docs/1.18/org/bukkit/attribute/AttributeModifier.Operation.html)
+* [1.19](https://helpch.at/docs/1.19/org/bukkit/attribute/AttributeModifier.Operation.html)
+* [1.20](https://helpch.at/docs/1.20/org/bukkit/attribute/AttributeModifier.Operation.html)
 ### Fields
 * All BlobSounds have fields. If a required field is missing in the configuration, it will log it in console.
 * ❌ = Required
