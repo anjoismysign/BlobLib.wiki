@@ -4,3 +4,4 @@
 * [PlaceholderAPI](https://github.com/anjoismysign/BlobLib/wiki/PlaceholderAPI)
 # Assets Configuration
 * [BlobMessage](https://github.com/anjoismysign/BlobLib/wiki/BlobMessage)
+* [BlobSound](https://github.com/anjoismysign/BlobLib/wiki/BlobSound)
