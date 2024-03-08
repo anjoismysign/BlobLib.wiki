@@ -1,5 +1,3 @@
-# BlobMessage
-
 ### Color Codes
 * Messages will automatically translate color codes by the ampersand '&' symbol.
 * i.e "&5EPIC! Notch joined the server"
