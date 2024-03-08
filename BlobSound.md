@@ -5,6 +5,11 @@
 * [1.18](https://helpch.at/docs/1.18/org/bukkit/Sound.html)
 * [1.19](https://helpch.at/docs/1.19/org/bukkit/Sound.html)
 * [1.20](https://helpch.at/docs/1.20/org/bukkit/Sound.html)
+### SoundCategory
+* [1.17](https://helpch.at/docs/1.17/org/bukkit/SoundCategory.html)
+* [1.18](https://helpch.at/docs/1.18/org/bukkit/SoundCategory.html)
+* [1.19](https://helpch.at/docs/1.19/org/bukkit/SoundCategory.html)
+* [1.20](https://helpch.at/docs/1.20/org/bukkit/SoundCategory.html)
 ### Fields
 * All BlobMessages have fields. If a required field is missing in the configuration, it will log it in console.
 * ❌ = Required
