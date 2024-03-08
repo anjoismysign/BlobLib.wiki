@@ -1,3 +1,5 @@
+# BlobLib Wiki
+
 If you wish to run a specific command:
 [Commands](Commands)
 
