@@ -5,3 +5,4 @@
 # Assets Configuration
 * [BlobMessage](https://github.com/anjoismysign/BlobLib/wiki/BlobMessage)
 * [BlobSound](https://github.com/anjoismysign/BlobLib/wiki/BlobSound)
+* [ItemStack](https://github.com/anjoismysign/BlobLib/wiki/ItemStack)
