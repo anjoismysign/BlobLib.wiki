@@ -8,6 +8,11 @@ BlobLib allows constructing items directly from YAML files. This is useful in ca
 * [1.20](https://helpch.at/docs/1.20/org/bukkit/Material.html)
 ### Enchantment
 * [DigMinecraft](https://www.digminecraft.com/lists/enchantment_list_pc.php)
+### ItemFlag
+* [1.17](https://helpch.at/docs/1.17/org/bukkit/inventory/ItemFlag.html]
+* [1.18](https://helpch.at/docs/1.18/org/bukkit/inventory/ItemFlag.html]
+* [1.19](https://helpch.at/docs/1.19/org/bukkit/inventory/ItemFlag.html]
+* [1.20](https://helpch.at/docs/1.20/org/bukkit/inventory/ItemFlag.html]
 ### Fields
 * All BlobSounds have fields. If a required field is missing in the configuration, it will log it in console.
 * ❌ = Required
@@ -37,5 +42,9 @@ BlobLib allows constructing items directly from YAML files. This is useful in ca
        - 'unbreaking,5'
        - 'sharpness,10'
 * ShowAllItemFlags _(Whether to show all item flags since by default BlobLib hides them all)_ [✅] **Defaults to false**
-
-
+* ItemFlags _(A list of the ItemFlags)_ [✅]
+    1. ```
+       ItemFlags:
+       - 'HIDE_ATTRIBUTES'
+       - 'HIDE_UNBREAKABLE'
+* Attributes _(A map of attributes)_ [✅]
