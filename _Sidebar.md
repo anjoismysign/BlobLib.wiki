@@ -1,8 +1,8 @@
-### Getting Started
+# Getting Started
 #
 * [Installing BlobLib](https://github.com/anjoismysign/BlobLib/wiki/Installing-BlobLib)
 * [Command Reference](https://github.com/anjoismysign/BlobLib/wiki/Commands)
 * [PlaceholderAPI](https://github.com/anjoismysign/BlobLib/wiki/PlaceholderAPI)
-### Assets Configuration
+# Assets Configuration
 #
 * [BlobMessage](https://github.com/anjoismysign/BlobLib/wiki/BlobMessage)
