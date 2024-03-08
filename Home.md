@@ -1,7 +1,7 @@
 # BlobLib Wiki
 
-If you wish to run a specific command:
-[Command Reference](Commands)
-
-If you wish to use a placeholder:
-[PlaceholderAPI](PlaceholderAPI)
+### Getting Started
+#
+* [Installing BlobLib](https://github.com/anjoismysign/BlobLib/wiki/Installing-BlobLib)
+* [Command Reference](https://github.com/anjoismysign/BlobLib/wiki/Commands)
+* [PlaceholderAPI](https://github.com/anjoismysign/BlobLib/wiki/PlaceholderAPI)
