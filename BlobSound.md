@@ -1,5 +1,3 @@
-# BlobSound
-
 ### Sounds
 * [1.17](https://helpch.at/docs/1.17/org/bukkit/Sound.html)
 * [1.18](https://helpch.at/docs/1.18/org/bukkit/Sound.html)
