@@ -1,5 +1,5 @@
 ## Requirements
-1. Use Spigot or a fork as your server software (CraftBukkit is supported and BlobLib can enable but most features don't work)
+1. Use Spigot or a fork as your server software (CraftBukkit is supported and BlobLib can enable but most features won't work)
 1. Your server software must be 1.17+
 
 ## Installation Process
