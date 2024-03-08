@@ -1,3 +1,3 @@
 ### Getting Started
 #
-[Installing BlobLib|Installing BlobLib]
+[Installing BlobLib](Installing BlobLib)
