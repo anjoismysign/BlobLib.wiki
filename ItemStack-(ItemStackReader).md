@@ -37,9 +37,9 @@ BlobLib allows constructing items directly from YAML files. This is useful in ca
 * DisplayName _(The display name of the ItemStack. If not set, it won't have a display name)_ [✅]
     1. DisplayName: '&6First Dirt'
 * Lore _(The lore of the ItemStack. If not set, it won't have a lore. It's a list)_ [✅]
-    1. ```
+    1. ```yml
        Lore:
-       - '&6&lLEGENDARY TALISMAN'
+       - '&6&lLEGENDARY TALISMAN'```
 * CustomModelData _(The Custom Model Data of the ItemStack)_ [✅]
     1. CustomModelData: 1
 * Unbreakable _(Whether this ItemStack will be unbreakable, either "true" or "false")_ [✅]
@@ -47,22 +47,22 @@ BlobLib allows constructing items directly from YAML files. This is useful in ca
 * Color _(To color the leather armor. It's "R,G,B" splitted by commas and in values from 0 to 255)_ [✅]
     1. Color: '255,255,255' #white
 * Enchantments _(A list of the enchantments using the minecraft enchantment id and level)_ [✅]
-    1. ```
+    1. ```yml
        Enchantments:
        - 'unbreaking,5'
-       - 'sharpness,10'
+       - 'sharpness,10'```
 * ShowAllItemFlags _(Whether to show all item flags since by default BlobLib hides them all)_ [✅] **Defaults to false**
 * ItemFlags _(A list of the ItemFlags)_ [✅]
-    1. ```
+    1. ```yml
        ItemFlags:
        - 'HIDE_ATTRIBUTES'
-       - 'HIDE_UNBREAKABLE'
+       - 'HIDE_UNBREAKABLE'```
 * Attributes _(A map of attributes)_ [✅]
-    1. ```
+    1. ```yml
        Attributes:
          GENERIC_MOVEMENT_SPEED:
            Amount: 0.05
            Operation: ADD_SCALAR
          GENERIC_ARMOR:
            Amount: 2.0
-           Operation: ADD_NUMBER
+           Operation: ADD_NUMBER```
