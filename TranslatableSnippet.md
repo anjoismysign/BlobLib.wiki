@@ -1,5 +1,5 @@
 ### TranslatableSnippet
-* [TranslatableSnippet](https://github.com/example/TranslatableSnippet) 
+BlobLib allows translating specific lines of texts. A line of text is called a snippet.
 ### Fields
 * All TranslatableSnippets have fields. If a required field is missing in the configuration, it will log it in console.
 * ❌ = Required
