@@ -7,3 +7,5 @@
 * [BlobSound](https://github.com/anjoismysign/BlobLib/wiki/BlobSound)
 * [ItemStack](https://github.com/anjoismysign/BlobLib/wiki/ItemStack-(ItemStackReader))
 * [TranslatableItem](https://github.com/anjoismysign/BlobLib/wiki/TranslatableItem)
+* [TranslatableSnippet](https://github.com/anjoismysign/BlobLib/wiki/TranslatableSnippet)
+* [TranslatableBlock](https://github.com/anjoismysign/BlobLib/wiki/TranslatableBlock)
