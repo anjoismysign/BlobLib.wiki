@@ -1,5 +1,7 @@
 ### ItemStack
 * [ItemStack](https://github.com/anjoismysign/BlobLib/wiki/ItemStack-(ItemStackReader))
+### Action
+* [Action](https://github.com/anjoismysign/BlobLib/wiki/Action)
 ### Fields
 * All InventoryButtons have fields. If a required field is missing in the configuration, it will log it in console.
 * ❌ = Required
