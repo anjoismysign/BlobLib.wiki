@@ -9,3 +9,8 @@
 * [TranslatableItem](https://github.com/anjoismysign/BlobLib/wiki/TranslatableItem)
 * [TranslatableSnippet](https://github.com/anjoismysign/BlobLib/wiki/TranslatableSnippet)
 * [TranslatableBlock](https://github.com/anjoismysign/BlobLib/wiki/TranslatableBlock)
+# Inventories
+* [InventoryButton](https://github.com/anjoismysign/BlobLib/wiki/InventoryButton)
+* [MetaInventoryButton](https://github.com/anjoismysign/BlobLib/wiki/MetaInventoryButton)
+* [BlobInventory](https://github.com/anjoismysign/BlobLib/wiki/BlobInventory)
+* [MetaBlobInventory](https://github.com/anjoismysign/BlobLib/wiki/MetaBlobInventory)
