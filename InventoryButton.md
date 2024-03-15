@@ -1,7 +1,7 @@
 ### ItemStack
 * [ItemStack](https://github.com/anjoismysign/BlobLib/wiki/ItemStack-(ItemStackReader))
 ### Fields
-* All TranslatableBlocks have fields. If a required field is missing in the configuration, it will log it in console.
+* All InventoryButtons have fields. If a required field is missing in the configuration, it will log it in console.
 * ❌ = Required
 * ✅ = Optional
 #
