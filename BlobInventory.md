@@ -36,18 +36,55 @@
            Title: '&lRULES'
            Size: 54
        ```
+* Buttons _(The buttons of your inventory)_ [❌]
+    1. ```yml
+       #your key would be the name of your file. if your file is "inventory_1.yml", then the key is "inventory_1"
+       Title: '&lRULES'
+       Size: 27
+       Buttons:
+         Background:
+           ItemStack: myServerLOLomgYOLO.background
+           Slot: 0-26
+       ```
+    1. ```yml
+       inventory_1: # your BlobInventory key would be "inventory_1"
+         Title: '&lRULES'
+         Size: 27
+         Buttons:
+           Background:
+             ItemStack: myServerLOLomgYOLO.background
+             Slot: 0-26
+       ```
+    1. ```yml
+       myServerLOLomgYOLO:
+         inventory_1: # your BlobInventory key would be "myServerLOLomgYOLO.inventory_1"
+           Title: '&lRULES'
+           Size: 27
+           Buttons:
+             Background:
+               ItemStack: myServerLOLomgYOLO.background
+               Slot: 0-26
+       ```
 * Locale _(The locale of your inventory)_ [✅] **Defaults to en_us**
     1. ```yml
        #your key would be the name of your file. if your file is "inventory_1.yml", then the key is "inventory_1"
        Locale: es_es
        Title: '&lREGLAS'
        Size: 54
+       Buttons:
+         Background:
+           ItemStack: myServerLOLomgYOLO.background
+           Slot: 0-26
        ```
     1. ```yml
        Locale: es_es
        inventory_1: # your BlobInventory key would be "inventory_1"
          Title: '&lREGLAS'
          Size: 54
+         Buttons:
+           Background:
+             ItemStack: myServerLOLomgYOLO.background
+             Slot: 0-26
        ```
     1. ```yml
        Locale: es_es
@@ -55,4 +92,8 @@
          inventory_1: # your BlobInventory key would be "myServerLOLomgYOLO.inventory_1"
            Title: '&lREGLAS'
            Size: 54
+           Buttons:
+             Background:
+               ItemStack: myServerLOLomgYOLO.background
+               Slot: 0-26
        ```
