@@ -70,7 +70,7 @@
        #your key would be the name of your file. if your file is "inventory_1.yml", then the key is "inventory_1"
        Locale: es_es
        Title: '&lREGLAS'
-       Size: 54
+       Size: 27
        Buttons:
          Background:
            ItemStack: myServerLOLomgYOLO.background
@@ -80,7 +80,7 @@
        Locale: es_es
        inventory_1: # your BlobInventory key would be "inventory_1"
          Title: '&lREGLAS'
-         Size: 54
+         Size: 27
          Buttons:
            Background:
              ItemStack: myServerLOLomgYOLO.background
@@ -91,7 +91,7 @@
        myServerLOLomgYOLO:
          inventory_1: # your BlobInventory key would be "myServerLOLomgYOLO.inventory_1"
            Title: '&lREGLAS'
-           Size: 54
+           Size: 27
            Buttons:
              Background:
                ItemStack: myServerLOLomgYOLO.background
