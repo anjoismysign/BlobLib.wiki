@@ -1,4 +1,3 @@
-### TranslatableBlock
 BlobLib allows translating blocks of lines of text. A block is a list of lines of text that respects the order (from first to last).
 ### Fields
 * All TranslatableBlocks have fields. If a required field is missing in the configuration, it will log it in console.
