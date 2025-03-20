@@ -15,3 +15,6 @@
 * [MetaInventoryButton](https://github.com/anjoismysign/BlobLib/wiki/MetaInventoryButton)
 * [BlobInventory](https://github.com/anjoismysign/BlobLib/wiki/BlobInventory)
 * [MetaBlobInventory](https://github.com/anjoismysign/BlobLib/wiki/MetaBlobInventory)
+# Developer API
+* [ElasticEconomy](https://github.com/anjoismysign/BlobLib/wiki/ElasticEconomy)
+* [BlobLibInventoryAPI](https://github.com/anjoismysign/BlobLib/wiki/BlobLibInventoryAPI)
