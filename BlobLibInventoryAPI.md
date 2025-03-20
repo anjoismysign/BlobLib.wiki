@@ -1,4 +1,4 @@
-# BlobLibInventoryAPI Do
+# BlobLibInventoryAPI Documentation
 
 The BlobInventoryAPI allows dynamic UI management
 
