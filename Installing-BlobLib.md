@@ -12,6 +12,6 @@
 
 ![Screenshot 2024-03-08 at 9 59 24 AM](https://github.com/anjoismysign/BlobLib/assets/25514360/b631bb73-4a8b-49ba-8d71-bead3f0fc17c)
 
-4. Drop it in your server's **~/plugins/** folder
+4. Drop it in your server's **~/plugins/** directory
 5. If your server is already running, stop it.
 6. Start your server, you should be able to type **"/bloblib reload"**
