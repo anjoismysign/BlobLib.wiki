@@ -1,6 +1,6 @@
 ## Requirements
 1. Use Paper or a fork as your server software (CraftBukkit is supported and BlobLib can enable but most features won't work)
-1. Your server software must be 1.17+
+1. Your server software must be 1.21.4+
 
 ## Installation Process
 1. Go to check our official [releases](https://github.com/anjoismysign/BlobLib/releases)
