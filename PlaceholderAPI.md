@@ -1,1 +1,1 @@
-1. "%bloblibtranslatable_snippet_{key}%" _(replace "{key}" with the TranslatableSnippet key you wish to display to a player, based on player's locale)_
+1. "%bloblibtranslatable_snippet_{key}%"
