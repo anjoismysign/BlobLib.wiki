@@ -12,17 +12,12 @@ BlobLib allows constructing items directly from YAML files. This is useful in ca
 ### Attribute Operation (AttributeModifier.Operation)
 * [1.21.5](https://jd.papermc.io/paper/1.21.5/org/bukkit/attribute/AttributeModifier.Operation.html)
 
-## Custom Item Plugin Configuration
-
-This page describes how to define custom items for the **Custom Item Plugin** using YAML. Server administrators can create powerful custom items by configuring the available options in a human-readable YAML file.
-
 ---
 
 ### Table of Contents
 
-1. [Overview](#overview)
-2. [YAML File Structure](#yaml-file-structure)
-3. [Configuration Options](#configuration-options)
+1. [YAML File Structure](#yaml-file-structure)
+2. [Configuration Options](#configuration-options)
 
    * [Material](#material)
    * [Amount](#amount)
@@ -49,23 +44,14 @@ This page describes how to define custom items for the **Custom Item Plugin** us
    * [Enchantments](#enchantments)
    * [Attributes](#attributes)
    * [ItemFlags](#itemflags)
-4. [Example Configuration](#example-configuration)
-
----
-
-## Overview
-
-The plugin reads each custom item definition from a YAML section. Use the `CustomItems:` root key, then list each item block under a unique ID. The builder performs validation and fails fast if required fields are missing or invalid.
+3. [Example Configuration](#example-configuration)
 
 ## YAML File Structure
 
 ```yaml
-CustomItems:
-  unique_item_id:
-    Material: "DIAMOND_SWORD"
-    Amount: 1
-    Damage: 0
-    # ... other options ...
+Material: "DIAMOND_SWORD"
+Amount: 1
+# ... other options ...
 ```
 
 All options are optional except **Material**. Unspecified fields use plugin defaults.
@@ -278,7 +264,6 @@ Below is a comprehensive list of fields you can set for each custom item:
 ```yaml
 Material: "DIAMOND_SWORD"
 Amount: 1
-Damage: 0
 RepairCost: 10
 Rarity: "EPIC"
 ItemName: "&6Excalibur"
