@@ -37,7 +37,8 @@ Everything you configure lives under `plugins/BlobLib/<AssetType>/` (for example
 | Open GUIs, selectors, and editors from code | [BlobLibInventoryAPI](BlobLibInventoryAPI) |
 | Define my own custom data asset classes loaded from YAML | [Custom Data Assets](Custom-Data-Assets) |
 | Generate assets whose identity comes from the file name | [IdentityGenerator](IdentityGenerator) |
-| Store and relate persistent data | [BukkitCruder](BukkitCruder) · [Cruder data relations](Cruder-data-relations) |
+| Store persistent player data | [BukkitCruder](BukkitCruder) · [Cruder data relations](Cruder-data-relations) |
+| Give players multiple profiles / save slots | [AccountCruder & ChunkedAccountCruder](Account-Cruders) |
 
 ## Translation in one paragraph
 

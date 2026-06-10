@@ -29,4 +29,5 @@
 * [ElasticEconomy](ElasticEconomy)
 * [BlobLibInventoryAPI](BlobLibInventoryAPI)
 * [BukkitCruder](BukkitCruder)
+* [AccountCruder & ChunkedAccountCruder](Account-Cruders)
 * [Cruder data relations](Cruder-data-relations)
