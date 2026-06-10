@@ -1,43 +1,64 @@
-MetaBlobInventory inherits BlobInventory fields.
-MetaBlobInventory uses MetaInventoryButtons in their buttons.
-### BlobInventory
-* [BlobInventory](https://github.com/anjoismysign/BlobLib/wiki/BlobInventory)
-### MetaInventoryButton
-* [MetaInventoryButton](https://github.com/anjoismysign/BlobLib/wiki/MetaInventoryButton)
-### Fields
-* All MetaInventoryButtons have fields. If a required field is missing in the configuration, it will log it in console.
-* ❌ = Required
-* ✅ = Optional
-#
-* Type (Used so plugins can listen to specific inventories) [✅] **Defaults to DEFAULT**
-    1. ```yml
-       #your key would be the name of your file. if your file is "inventory_1.yml", then the key is "inventory_1"
-       Type: TRASHCAN # it's used as an example. a plugin can listen to all TRASHCAN inventories and do their logic
-       Title: '&lRULES'
-       Size: 27
-       Buttons:
-         Background:
-           ItemStack: myServerLOLomgYOLO.background
-           Slot: 0-26
-       ```
-    1. ```yml
-       inventory_1: # your MetaBlobInventory key would be "inventory_1"
-         Type: TRASHCAN # it's used as an example. a plugin can listen to all TRASHCAN inventories and do their logic
-         Title: '&lRULES'
-         Size: 27
-         Buttons:
-           Background:
-             ItemStack: myServerLOLomgYOLO.background
-             Slot: 0-26
-       ```
-    1. ```yml
-       myServerLOLomgYOLO:
-         inventory_1: # your MetaBlobInventory key would be "myServerLOLomgYOLO.inventory_1"
-           Type: TRASHCAN # it's used as an example. a plugin can listen to all TRASHCAN inventories and do their logic
-           Title: '&lRULES'
-           Size: 27
-           Buttons:
-             Background:
-               ItemStack: myServerLOLomgYOLO.background
-               Slot: 0-26
-       ```
+# MetaBlobInventory
+
+A MetaBlobInventory is a [BlobInventory](BlobInventory) with grouping superpowers. It adds:
+
+- a `Type` on the inventory — inventories sharing a type are grouped into a "shard" you can iterate (e.g. all `SHOP` menus);
+- a `Meta` / `SubMeta` label on each button — so code can ask "which category does this button belong to?".
+
+Use it for tabbed menus, quest logs, categorised shops — anywhere buttons mean different things depending on their group.
+
+## Quick start
+
+Create `plugins/BlobLib/MetaBlobInventory/quest_menu.yml`. It looks exactly like a BlobInventory, plus the extra fields:
+
+```yaml
+Title: '&6Quest Menu'
+Size: 54
+Type: QUEST
+Buttons:
+  daily_tab:
+    ItemStack:
+      Material: CLOCK
+      DisplayName: '&e&lDaily Quests'
+    Slot: '46'
+    Meta: 'tab_daily'
+
+  kill_zombies:
+    ItemStack:
+      Material: ZOMBIE_HEAD
+      DisplayName: '&aKill 10 Zombies'
+    Slot: '10'
+    Meta: 'quest_daily'
+    SubMeta: 'combat'
+```
+
+Everything else — permissions, prices, actions, locales — works exactly as in [BlobInventory](BlobInventory).
+
+## Using the groups from code
+
+**Find which group a clicked slot belongs to:**
+
+```java
+MetaBlobInventory inventory = BlobLib.getInstance().getInventoryManager()
+        .cloneMetaInventory("quest_menu", player.getLocale());
+inventory.belongsToAMetaButton(slot).ifValid(button -> {
+    if ("quest_daily".equals(button.getMeta())) {
+        // a daily quest was clicked; SubMeta tells you the quest category
+    }
+});
+```
+
+**Iterate all menus of one type (the shard):**
+
+```java
+BlobLibInventoryAPI.getInstance().hasMetaInventoryShard("QUEST")
+        .ifPresent(shard -> {
+            for (MetaBlobInventory inv : shard.allInventories()) {
+                // e.g. register click handlers for every quest menu
+            }
+        });
+```
+
+## Full reference
+
+All fields and the complete API: [docs/data-asset/meta-blob-inventory.md](https://github.com/anjoismysign/BlobLib/blob/master/docs/data-asset/meta-blob-inventory.md). Ready-made example: [metablobinventory_categories.yml](https://github.com/anjoismysign/BlobLib/blob/master/docs/data-asset/examples/metablobinventory_categories.yml).

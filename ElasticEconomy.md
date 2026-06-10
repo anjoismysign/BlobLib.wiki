@@ -1,82 +1,64 @@
-# ElasticEconomy Documentation
+# ElasticEconomy
 
-ElasticEconomy is a flexible economy system that supports both single-currency and multi-currency implementations through Vault's Economy system.
+ElasticEconomy is BlobLib's unified economy access. Your code talks to one interface and works unchanged whether the server has **no economy**, **one currency** (a classic Vault `Economy`), or **many currencies** (a `MultiEconomy` provider). BlobLib detects whichever is installed — no wiring needed.
 
-## Getting Started
-
-To access ElasticEconomy, use the BlobLibEconomyAPI:
+## Getting it
 
 ```java
-ElasticEconomy economy = BlobLibEconomyAPI.getInstance().getElasticEconomy();
+ElasticEconomy economy = BlobLibAPI.getInstance().getEconomyAPI().getElasticEconomy();
 ```
 
-## Economy Types
+## The everyday case: pay and charge players
 
-ElasticEconomy can operate in three modes:
+You almost always want the **default** currency. This works on every setup:
 
-1. **Single Economy** (`isSingleEconomy()`) - Traditional single-currency economy
-2. **Multi Economy** (`isMultiEconomy()`) - Multiple currency support
-3. **Absent** (`isAbsent()`) - No economy provider available
-
-## Usage Examples
-
-### Check Economy Type
 ```java
-ElasticEconomy economy = BlobLibEconomyAPI.getInstance().getElasticEconomy();
+ElasticEconomy economy = BlobLibAPI.getInstance().getEconomyAPI().getElasticEconomy();
+if (!economy.isAbsent()) {
+    IdentityEconomy currency = economy.getDefault();
 
-if (economy.isMultiEconomy()) {
-    // Handle multi-currency operations
-} else if (economy.isSingleEconomy()) {
-    // Handle single-currency operations
-} else {
-    // Handle no economy provider case
+    currency.deposit(player.getUniqueId(), 100.0);
+
+    if (currency.has(player.getUniqueId(), 50.0)) {
+        EconomyResponse response = currency.withdraw(player.getUniqueId(), 50.0);
+        if (response.transactionSuccess()) {
+            // charged!
+        }
+    }
 }
 ```
 
-### Working with Currencies
-```java
-// Get default currency
-IdentityEconomy defaultCurrency = economy.getDefault();
+`isAbsent()` is `true` only when no Vault-compatible economy plugin is installed at all.
 
-// Get specific currency implementation
-IdentityEconomy customCurrency = economy.getImplementation("gems");
+## Multiple currencies
 
-// Check if currency exists
-boolean hasCurrency = economy.existsImplementation("coins");
+If a multi-currency provider is installed, you can address currencies by name:
 
-// Get all available currencies
-Collection<IdentityEconomy> allCurrencies = economy.getAllImplementations();
-```
-
-### Working with Optional Implementations
-```java
-// Map an optional currency name to its implementation, falling back to default
-Optional<String> currencyName = Optional.of("gems");
-IdentityEconomy currency = economy.map(currencyName);
-```
-
-## Best Practices
-
-1. Always check if the economy is absent before operations:
-```java
-if (economy.isAbsent()) {
-    // Handle no economy provider case
-    return;
-}
-```
-
-2. Use the appropriate methods based on economy type:
 ```java
 if (economy.isMultiEconomy()) {
-    // Use specific implementations
-    economy.getImplementation("custom_currency");
-} else {
-    // Use default implementation
-    economy.getDefault();
+    IdentityEconomy gems = economy.getImplementation("gems");
+    gems.deposit(player.getUniqueId(), 10.0);
 }
 ```
 
-3. Use the mapping function for optional currency names:
+A handy pattern — let server owners pick the currency in your config, falling back to the default when unset:
+
 ```java
-economy.map(Optional.ofNullable(currencyName));
+IdentityEconomy currency = economy.map(Optional.ofNullable(configCurrencyName));
 ```
+
+On single-currency servers all of this still works: every lookup just returns the one wrapped economy, so you never need two code paths.
+
+## Watch out for capability flags
+
+Not every provider supports offline or UUID-based operations. Check before relying on them:
+
+```java
+if (currency.supportsUUIDOperations()) {
+    double balance = currency.getBalance(uuid);
+}
+```
+
+## Full reference
+
+All states, `IdentityEconomy` methods (banks, accounts, per-world balances), and lifecycle details: [docs/bloblib-api/economy-api.md](https://github.com/anjoismysign/BlobLib/blob/master/docs/bloblib-api/economy-api.md).
