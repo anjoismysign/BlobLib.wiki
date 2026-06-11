@@ -52,6 +52,8 @@ Because the manager is also a `CommandTarget`, you can plug it straight into a S
 myCommand.setParameters(manager);
 ```
 
+See [SkeramidCommands](SkeramidCommands) for the full pattern — building the command tree, validating args, and messaging the user.
+
 ## Full reference
 
 The complete API, internals, and design rationale: [docs/identity-generator-data-asset/identity-generator-data-asset.md](https://github.com/anjoismysign/BlobLib/blob/master/docs/identity-generator-data-asset/identity-generator-data-asset.md).

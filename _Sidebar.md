@@ -26,6 +26,7 @@
 * [Developer Quickstart](Developer-Quickstart)
 * [Custom Data Assets](Custom-Data-Assets)
 * [IdentityGenerator](IdentityGenerator)
+* [SkeramidCommands](SkeramidCommands)
 * [ElasticEconomy](ElasticEconomy)
 * [BlobLibInventoryAPI](BlobLibInventoryAPI)
 * [BukkitCruder](BukkitCruder)
