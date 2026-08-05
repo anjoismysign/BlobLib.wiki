@@ -4,8 +4,6 @@ BlobLib ships with [SkeramidCommands](https://github.com/anjoismysign/SkeramidCo
 
 The part that ties into BlobLib: **every [BukkitIdentityManager](IdentityGenerator) is already a `CommandTarget`.** Any manager you registered through `PluginManager.addIdentityManager(...)` can be dropped straight into a command as a parameter — its asset keys become the tab-completions, and the typed asset comes back when you parse the argument.
 
-The full framework reference lives in the SkeramidCommands repo under [`/docs/bukkit-commands.md`](https://github.com/anjoismysign/SkeramidCommands/blob/master/docs/bukkit-commands.md). This page focuses on the BlobLib side, using [BlobSpawner](https://github.com/anjoismysign/blobspawner) as the worked example.
-
 ## The manager is a CommandTarget
 
 `BukkitIdentityManager<T>` implements `CommandTarget<T>`:
@@ -19,6 +17,158 @@ public interface BukkitIdentityManager<T extends DataAsset>
 ```
 
 `get()` returns every key currently loaded — live, so it reflects `/bloblib reload`. `parse(arg)` returns the asset for that key, or `null` if it doesn't exist. That is exactly what a command parameter needs.
+
+The manager is just the *convenient* case. When your parameter isn't a manager — an enum, a lookup table, or a number — build the target yourself with [CommandTargetBuilder](#commandtargetbuilder-when-the-parameter-isnt-a-manager) or grab a ready-made one from [LogicCommandParameters](#logiccommandparameters-numbers--booleans-out-of-the-box).
+
+## CommandTargetBuilder: when the parameter isn't a manager
+
+The manager-as-`CommandTarget` trick covers registries. For everything else — an enum, a live lookup table, or just a tab-completion hint — build the target explicitly with `CommandTargetBuilder`. It lives in `io.github.anjoismysign.skeramidcommands.commandtarget` and has two static factories, both returning a `CommandTarget<T>` you can hand straight to `setParameters`.
+
+### `fromEnum(Class<T>)` — a fixed set of constants
+
+Suggests every enum constant and parses the argument back into the enum:
+
+```java
+public enum Rarity {
+    COMMON, RARE, EPIC, LEGENDARY
+}
+
+CommandTarget<Rarity> rarityTarget = CommandTargetBuilder.fromEnum(Rarity.class);
+
+Command give = command.child("give");
+give.setParameters(BukkitCommandTarget.ONLINE_PLAYERS(), rarityTarget);
+
+give.onExecute((permissionMessenger, args) -> {
+    CommandSender sender = BukkitAdapter.getInstance().of(permissionMessenger);
+    if (args.length < 2) {
+        return;
+    }
+    Rarity rarity = rarityTarget.parse(args[1]);   // null if not a constant name
+    if (rarity == null) {
+        return;
+    }
+    // ... give the item with the parsed rarity ...
+});
+```
+
+`get()` lists `COMMON`, `RARE`, `EPIC`, `LEGENDARY` for tab-completion; `parse` uses `Enum.valueOf`, so it is case-sensitive and must match the constant name exactly.
+
+### `fromMap(Supplier<Map<String, T>>)` — live, keyed lookups
+
+Takes a supplier of `Map<String, T>`: the keys become the tab-completions, and `parse(arg)` returns `map.get(arg)`. Because it is a *supplier*, the map is rebuilt on **every** call — add a warp, `/reload`, and the suggestions update without re-registering anything.
+
+**Aliases with extra parse rules** — a gamemode command that accepts `0/1/2/3` and resolves them to a `GameMode`:
+
+```java
+CommandTarget<GameMode> gameModeTarget = CommandTargetBuilder.fromMap(() -> {
+    Map<String, GameMode> map = new HashMap<>();
+    map.put("0", GameMode.SURVIVAL);
+    map.put("1", GameMode.CREATIVE);
+    map.put("2", GameMode.ADVENTURE);
+    map.put("3", GameMode.SPECTATOR);
+    return map;
+});
+```
+
+**A live registry** — every warp the plugin currently knows:
+
+```java
+CommandTarget<RoleplayWarp> warps = CommandTargetBuilder.fromMap(
+        () -> BlobRPAPI.getInstance().mapWarps());
+```
+
+**A filtered view** — BlobLib's `/bloblib update [plugin]` only suggests plugins that actually have an update pending:
+
+```java
+CommandTarget<BlobPlugin> updatable = CommandTargetBuilder.fromMap(
+        () -> pluginManager.getPluginsAsMap().entrySet().stream()
+                .filter(entry -> {
+                    PluginUpdater updater = entry.getValue().getPluginUpdater();
+                    return updater != null && updater.hasAvailableUpdate();
+                })
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
+```
+
+### The free-text hint pattern
+
+`fromMap` is also the way to show a *placeholder* instead of real suggestions — useful when the argument is arbitrary text (a name, a key you'll invent). Map one key to a throwaway value:
+
+```java
+createCommand.setParameters(
+        CommandTargetBuilder.fromMap(() -> Map.of("Type the key you wanna use", "")));
+```
+
+Tab-completion then shows `Type the key you wanna use` as a hint, and the handler reads `args[0]` directly — do **not** use `parse` here, since anything the player types isn't in the map.
+
+## LogicCommandParameters: numbers & booleans out of the box
+
+For numeric and boolean arguments you don't need a builder at all. `LogicCommandParameters` (same `io.github.anjoismysign.skeramidcommands.commandtarget` package) ships ready-made `CommandTarget` singletons — safe to reuse, they hold no state:
+
+| Factory | Type | `parse` accepts | Tab hints |
+|---|---|---|---|
+| `INTEGER()` | `Integer` | any `int` | `-2147483648, 0, 1, 2, 3, 2147483647` |
+| `POSITIVE_INTEGER()` | `Integer` | only `> 0` | `0, 1, 2, 3, 2147483647` |
+| `NEGATIVE_INTEGER()` | `Integer` | only `< 0` | `-2147483648, -3, -2, -1, 0` |
+| `BYTE()` | `Byte` | any `byte` | `-128, 0, 1, 2, 3, 127` |
+| `POSITIVE_BYTE()` | `Byte` | only `> 0` | `0, 1, 2, 3, 127` |
+| `NEGATIVE_BYTE()` | `Byte` | only `< 0` | `-128, -3, -2, -1, 0` |
+| `BOOLEAN()` | `Boolean` | `true` / `false` (case-insensitive) | `true, false` |
+
+**The one gotcha:** the tab hints are *samples*, not a guarantee that every suggested value parses. `POSITIVE_INTEGER()` and `NEGATIVE_INTEGER()` both suggest `0`, yet `parse("0")` returns `null` for both — zero is neither `> 0` nor `< 0`. Always null-check `parse`; the framework never validates arguments for you.
+
+An amount parameter in a `/give` command:
+
+```java
+Command command = CommandBuilder.of("give").build();
+CommandTarget<Player> onlinePlayers = BukkitCommandTarget.ONLINE_PLAYERS();
+CommandTarget<ItemType> itemTypes = BukkitCommandTarget.OF_REGISTRY_KEY(RegistryKey.ITEM);
+CommandTarget<Integer> amounts = LogicCommandParameters.INTEGER();
+command.setParameters(onlinePlayers, itemTypes, amounts);   // /give <player> <itemType> <amount>
+
+command.onExecute((permissionMessenger, args) -> {
+    CommandSender sender = BukkitAdapter.getInstance().of(permissionMessenger);
+    if (args.length != 3) {
+        sender.sendMessage(TextColor.PARSE("&cUsage: /give <player> <itemType> <amount>"));
+        return;
+    }
+    Player target = onlinePlayers.parse(args[0]);
+    if (target == null) {
+        return;
+    }
+    ItemType itemType = itemTypes.parse(args[1]);
+    if (itemType == null) {
+        return;
+    }
+    Integer amount = amounts.parse(args[2]);
+    if (amount == null) {
+        sender.sendMessage(TextColor.PARSE("&cAmount must be a valid number"));
+        return;
+    }
+    target.getInventory().addItem(itemType.createItemStack(amount));
+});
+```
+
+And a boolean value parameter — here the third argument of `/profilepermissions set <player> <permission> <bool>`:
+
+```java
+var bool = LogicCommandParameters.BOOLEAN();
+setCommand.setParameters(onlinePlayers, permissionTarget, bool);
+
+setCommand.onExecute((permissionMessenger, args) -> {
+    CommandSender sender = BukkitAdapter.getInstance().of(permissionMessenger);
+    if (args.length < 3) {
+        return;
+    }
+    Boolean value = bool.parse(args[2]);
+    if (value == null) {
+        BlobLibMessageAPI.getInstance()
+                .getMessage("ProfilePermissions.Not-A-Permission-Value", sender)
+                .toCommandSender(sender);
+        return;
+    }
+    account.setPermission(args[1], value);
+});
+```
 
 ## 1. Register the command in `plugin.yml`
 
@@ -225,4 +375,3 @@ public enum BlobMobCmd {
 - [IdentityGenerator](IdentityGenerator) — registering the manager you pass as a parameter
 - [BlobMessage](BlobMessage) — the messages used for usage/feedback
 - [Custom Data Assets](Custom-Data-Assets) — the different manager types
-- SkeramidCommands full reference: [`docs/bukkit-commands.md`](https://github.com/anjoismysign/SkeramidCommands/blob/master/docs/bukkit-commands.md)
